@@ -1,13 +1,21 @@
 # Databricks notebook source
+import os
+import sys
+
+project_root = os.path.abspath(os.path.join(os.getcwd(),"../.."))
+if project_root not in sys:
+    sys.path.append(project_root)
+
 from pyspark.sql.functions import col, min, max, avg, sum, count, round
 from pyspark.sql.types import DateType
 from dateutil.relativedelta import relativedelta
 from datetime import date
+from modules.utils.date_utils import get_month_start_n_months_ago
 
 # COMMAND ----------
 
 #Get the first date of the month two months ago
-two_months_ago_start = date.today().replace(day=1) - relativedelta(months=2)
+two_months_ago_start = get_month_start_n_months_ago(2)
 
 # COMMAND ----------
 
